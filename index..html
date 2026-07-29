@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kakasaheb Dnyandeo Gawali | Proprietor Portfolio - Sagar Multiservices</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#0284c7',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- React & Babel -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        .dark .glass-panel {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        function App() {
+            const [darkMode, setDarkMode] = useState(false);
+            const [activeTab, setActiveTab] = useState('overview');
+            const [copied, setCopied] = useState(false);
+
+            useEffect(() => {
+                if (darkMode) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            }, [darkMode]);
+
+            useEffect(() => {
+                if (window.lucide) {
+                    window.lucide.createIcons();
+                }
+            });
+
+            const copyEmail = () => {
+                navigator.clipboard.writeText('contact@sagarmultiservices.co.in');
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+            };
+
+            return (
+                <div class="min-h-screen flex flex-col">
+                    {/* TOP NAVIGATION BAR */}
+                    <header class="sticky top-0 z-50 glass-panel border-b border-slate-200 dark:border-slate-800 transition-colors">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="bg-brand-600 text-white font-bold h-10 w-10 rounded-lg flex items-center justify-center shadow-lg shadow-brand-500/30 text-lg">
+                                    KG
+                                </div>
+                                <div>
+                                    <h1 class="font-bold text-slate-900 dark:text-white text-base leading-tight">
+                                        Kakasaheb D. Gawali
+                                    </h1>
+                                    <p class="text-xs text-brand-600 dark:text-brand-400 font-medium">
+                                        Proprietor — Sagar Multiservices
+                                    </p>
+                                </div>
+                            </div>
+
+                            {/* NAVIGATION LINKS */}
+                            <nav class="hidden md:flex space-x-1">
+                                {[
+                                    { id: 'overview', label: 'Overview', icon: 'user' },
+                                    { id: 'enterprise', label: 'Enterprise & GeM', icon: 'building-2' },
+                                    { id: 'services', label: 'Services Catalog', icon: 'briefcase' },
+                                    { id: 'publications', label: 'Books & Research', icon: 'book-open' },
+                                    { id: 'qualifications', label: 'Credentials', icon: 'award' }
+                                ].map((tab) => (
+                                    <button
+                                        key={tab.id}
+                                        onClick={() => setActiveTab(tab.id)}
+                                        class={`px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex items-center space-x-2 ${
+                                            activeTab === tab.id
+                                                ? 'bg-brand-600 text-white shadow-md shadow-brand-600/20'
+                                                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                                        }`}
+                                    >
+                                        <span>{tab.label}</span>
+                                    </button>
+                                ))}
+                            </nav>
+
+                            {/* CONTROLS */}
+                            <div class="flex items-center space-x-3">
+                                <button
+                                    onClick={() => setDarkMode(!darkMode)}
+                                    class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+                                    title="Toggle Dark/Light Mode"
+                                >
+                                    <i data-lucide={darkMode ? 'sun' : 'moon'} class="w-5 h-5"></i>
+                                </button>
+                                <a
+                                    href="https://sagarmultiservices.co.in"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    class="hidden sm:inline-flex items-center space-x-2 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-800 dark:hover:bg-white transition"
+                                >
+                                    <span>Main Website</span>
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* MOBILE TAB NAV */}
+                    <div class="md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-2 py-2 flex space-x-1 overflow-x-auto">
+                        {[
+                            { id: 'overview', label: 'Overview' },
+                            { id: 'enterprise', label: 'Enterprise' },
+                            { id: 'services', label: 'Services' },
+                            { id: 'publications', label: 'Research' },
+                            { id: 'qualifications', label: 'Credentials' }
+                        ].map((tab) => (
+                            <button
+                                key={tab.id}
+                                onClick={() => setActiveTab(tab.id)}
+                                class={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap ${
+                                    activeTab === tab.id
+                                        ? 'bg-brand-600 text-white'
+                                        : 'text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800'
+                                }`}
+                            >
+                                {tab.label}
+                            </button>
+                        ))}
+                    </div>
+
+                    {/* MAIN CONTENT AREA */}
+                    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                        
+                        {/* HERO HEADER */}
+                        <div class="bg-gradient-to-r from-slate-900 via-brand-950 to-slate-900 rounded-2xl p-6 sm:p-10 text-white mb-8 shadow-2xl relative overflow-hidden">
+                            <div class="absolute right-0 top-0 -mr-16 -mt-16 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl"></div>
+                            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                                <div class="space-y-3">
+                                    <div class="inline-flex items-center space-x-2 bg-brand-500/20 border border-brand-400/30 px-3 py-1 rounded-full text-xs font-semibold text-brand-300">
+                                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                                        <span>GeM Verified 100% Micro Enterprise</span>
+                                    </div>
+                                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                                        Kakasaheb Dnyandeo Gawali
+                                    </h2>
+                                    <p class="text-slate-300 max-w-2xl text-sm sm:text-base leading-relaxed">
+                                        Proprietor of <strong class="text-white">Sagar Multiservices</strong>. Specialist in AI & Digital Literacy Governance, Technical & Policy Content, Educational Support, and Applied Social Sciences Research.
+                                    </p>
+                                    <div class="flex flex-wrap gap-4 pt-2 text-xs text-slate-300">
+                                        <div class="flex items-center space-x-1.5">
+                                            <i data-lucide="map-pin" class="w-4 h-4 text-brand-400"></i>
+                                            <span>Chhatrapati Sambhaginar, MH</span>
+                                        </div>
+                                        <div class="flex items-center space-x-1.5">
+                                            <i data-lucide="mail" class="w-4 h-4 text-brand-400"></i>
+                                            <span>contact@sagarmultiservices.co.in</span>
+                                        </div>
+                                        <div class="flex items-center space-x-1.5">
+                                            <i data-lucide="file-check" class="w-4 h-4 text-brand-400"></i>
+                                            <span>UDYAM-MH-04-0304633</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col sm:flex-row gap-3">
+                                    <button
+                                        onClick={copyEmail}
+                                        class="bg-brand-600 hover:bg-brand-500 text-white font-medium px-5 py-3 rounded-xl transition flex items-center justify-center space-x-2 shadow-lg shadow-brand-600/30 text-sm"
+                                    >
+                                        <i data-lucide={copied ? 'check' : 'copy'} class="w-4 h-4"></i>
+                                        <span>{copied ? 'Email Copied!' : 'Copy Official Email'}</span>
+                                    </button>
+                                    <a
+                                        href="https://amazon.com/author/kakasahebgawali"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-medium px-5 py-3 rounded-xl transition flex items-center justify-center space-x-2 text-sm"
+                                    >
+                                        <i data-lucide="book" class="w-4 h-4"></i>
+                                        <span>Amazon Author Profile</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* TAB 1: OVERVIEW */}
+                        {activeTab === 'overview' && (
+                            <div class="space-y-8">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm">
+                                        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 rounded-xl flex items-center justify-center mb-4">
+                                            <i data-lucide="book-marked" class="w-6 h-6"></i>
+                                        </div>
+                                        <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Author & Researcher</h3>
+                                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                            Author of 6 Amazon KDP published works and 4 DOI-registered research papers on AI Hallucination, Structural Governance, and BMLP Framework.
+                                        </p>
+                                    </div>
+
+                                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm">
+                                        <div class="w-12 h-12 bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center mb-4">
+                                            <i data-lucide="building" class="w-6 h-6"></i>
+                                        </div>
+                                        <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">GeM Verified Supplier</h3>
+                                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                            GeM Seller ID <strong>4B0Z260014455308</strong> (100% Profile Complete). Providing direct services to public sector, PSUs, and govt institutes.
+                                        </p>
+                                    </div>
+
+                                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm">
+                                        <div class="w-12 h-12 bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 rounded-xl flex items-center justify-center mb-4">
+                                            <i data-lucide="award" class="w-6 h-6"></i>
+                                        </div>
+                                        <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Global Certifications</h3>
+                                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                            Certified across 27+ programs including Oxford Saïd, UNESCO, IBM SkillsBuild, UN ESCAP, ITC-ILO, and Tech Mahindra Foundation.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {/* CONTACT & DETAILS GRID */}
+                                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm">
+                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4 pb-2 border-b border-slate-200 dark:border-slate-800 flex items-center space-x-2">
+                                        <i data-lucide="user-check" class="w-5 h-5 text-brand-600"></i>
+                                        <span>Personal & Enterprise Profile Summary</span>
+                                    </h3>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
+                                        <div>
+                                            <span class="text-slate-500 dark:text-slate-400 block text-xs">Full Legal Name</span>
+                                            <span class="font-semibold text-slate-800 dark:text-slate-200">Kakasaheb Dnyandeo Gawali</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-slate-500 dark:text-slate-400 block text-xs">Date of Birth</span>
+                                            <span class="font-semibold text-slate-800 dark:text-slate-200">07th May 1984</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-slate-500 dark:text-slate-400 block text-xs">Primary Email</span>
+                                            <span class="font-semibold text-brand-600 dark:text-brand-400">contact@sagarmultiservices.co.in</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-slate-500 dark:text-slate-400 block text-xs">Secondary Email</span>
+                                            <span class="font-semibold text-slate-800 dark:text-slate-200">kakasahebgawali@gmail.com</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-slate-500 dark:text-slate-400 block text-xs">Mobile Numbers</span>
+                                            <span class="font-semibold text-slate-800 dark:text-slate-200">+91 9823947457 / 8208295485</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-slate-500 dark:text-slate-400 block text-xs">Permanent Address</span>
+                                            <span class="font-semibold text-slate-800 dark:text-slate-200">Plot 45, Rajnagar, Mukundwadi, Chhatrapati Sambhajinagar — 431001</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* TAB 2: ENTERPRISE DETAILS */}
+                        {activeTab === 'enterprise' && (
+                            <div class="space-y-6">
+                                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm">
+                                    <div class="flex items-center justify-between mb-6 pb-2 border-b border-slate-200 dark:border-slate-800">
+                                        <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center space-x-2">
+                                            <i data-lucide="building-2" class="w-6 h-6 text-brand-600"></i>
+                                            <span>Sagar Multiservices — Institutional Registration</span>
+                                        </h3>
+                                        <span class="bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 px-3 py-1 rounded-full text-xs font-bold">
+                                            Micro Enterprise (Services)
+                                        </span>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div class="space-y-4">
+                                            <div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                                                <span class="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold">Udyam Registration Number</span>
+                                                <p class="text-lg font-mono font-bold text-slate-900 dark:text-white mt-1">UDYAM-MH-04-0304633</p>
+                                                <span class="text-xs text-slate-500">Certificate Date: 20 June 2026</span>
+                                            </div>
+
+                                            <div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                                                <span class="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold">GeM Seller Identification</span>
+                                                <p class="text-lg font-mono font-bold text-slate-900 dark:text-white mt-1">4B0Z260014455308</p>
+                                                <span class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">100% Profile Complete — Verified Seller</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="space-y-3 text-sm">
+                                            <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+                                                <span class="text-slate-500">Constitution</span>
+                                                <span class="font-semibold text-slate-800 dark:text-slate-200">Sole Proprietorship</span>
+                                            </div>
+                                            <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+                                                <span class="text-slate-500">Date of Incorporation</span>
+                                                <span class="font-semibold text-slate-800 dark:text-slate-200">01 November 2025</span>
+                                            </div>
+                                            <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+                                                <span class="text-slate-500">PAN</span>
+                                                <span class="font-mono font-semibold text-slate-800 dark:text-slate-200">BRYPG2416G</span>
+                                            </div>
+                                            <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+                                                <span class="text-slate-500">Aadhaar</span>
+                                                <span class="font-mono font-semibold text-slate-800 dark:text-slate-200">6991 1375 6295</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* NIC CODES */}
+                                    <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800">
+                                        <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Registered NIC Codes & Classifications</h4>
+                                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 text-xs">
+                                            {[
+                                                { code: '85499', name: 'Education Services' },
+                                                { code: '85500', name: 'Educational Support' },
+                                                { code: '90004', name: 'Writing & Technical Content' },
+                                                { code: '58111', name: 'Publishing Services' },
+                                                { code: '72200', name: 'Social Sciences & AI Research' }
+                                            ].map(nic => (
+                                                <div key={nic.code} class="bg-slate-100 dark:bg-slate-800 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700">
+                                                    <span class="font-mono font-bold text-brand-600 dark:text-brand-400 block">{nic.code}</span>
+                                                    <span class="text-slate-600 dark:text-slate-300 mt-0.5 block font-medium">{nic.name}</span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* TAB 3: SERVICES CATALOG */}
+                        {activeTab === 'services' && (
+                            <div class="space-y-6">
+                                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm">
+                                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Government & Institutional Service Offerings</h3>
+                                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                                        Knowledge-based services provided in English, Hindi, and Marathi for administrative training institutes, autonomous bodies, and public sector undertakings.
+                                    </p>
+
+                                    <div class="overflow-x-auto">
+                                        <table class="w-full text-left text-sm">
+                                            <thead class="bg-slate-50 dark:bg-slate-800 text-xs uppercase text-slate-500 dark:text-slate-400">
+                                                <tr>
+                                                    <th class="p-3.5 rounded-l-lg">NIC Code</th>
+                                                    <th class="p-3.5">Service Description</th>
+                                                    <th class="p-3.5 text-right rounded-r-lg">Standard Rate</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                                <tr>
+                                                    <td class="p-3.5 font-mono font-bold text-brand-600">85499</td>
+                                                    <td class="p-3.5 font-semibold text-slate-800 dark:text-slate-200">AI & Digital Literacy Awareness Workshops</td>
+                                                    <td class="p-3.5 text-right font-semibold">₹7,500 (Online) / ₹9,500 (In-Person)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="p-3.5 font-mono font-bold text-brand-600">85500</td>
+                                                    <td class="p-3.5 font-semibold text-slate-800 dark:text-slate-200">Learning Material Development for Govt. Training</td>
+                                                    <td class="p-3.5 text-right font-semibold">₹3,500 / module (up to 2,500 words)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="p-3.5 font-mono font-bold text-brand-600">90004</td>
+                                                    <td class="p-3.5 font-semibold text-slate-800 dark:text-slate-200">Technical & Policy Content Writing</td>
+                                                    <td class="p-3.5 text-right font-semibold">₹1,200 / 1k words (Eng) | ₹1,800 (Bilingual)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="p-3.5 font-mono font-bold text-brand-600">58111</td>
+                                                    <td class="p-3.5 font-semibold text-slate-800 dark:text-slate-200">Govt. Scheme Awareness Brochure Preparation</td>
+                                                    <td class="p-3.5 text-right font-semibold">₹2,500 (Single Lang) | ₹3,800 (Bilingual)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="p-3.5 font-mono font-bold text-brand-600">72200</td>
+                                                    <td class="p-3.5 font-semibold text-slate-800 dark:text-slate-200">Research Study & Report (Social Sciences / AI / Governance)</td>
+                                                    <td class="p-3.5 text-right font-semibold">₹18,000 (Desk Study) | ₹28,000 (Primary Data)</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* TAB 4: PUBLICATIONS */}
+                        {activeTab === 'publications' && (
+                            <div class="space-y-8">
+                                {/* AMAZON BOOKS */}
+                                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm">
+                                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center space-x-2">
+                                        <i data-lucide="book" class="w-6 h-6 text-brand-600"></i>
+                                        <span>Books Published on Amazon KDP</span>
+                                    </h3>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        {[
+                                            { title: 'Responsive AI: Blank Mind Logical Protocol', asin: 'B0H8Z4L163' },
+                                            { title: 'The Matrix: Artificial Intelligence & Artificial Knowledge — BMLP', asin: 'B0H18JD971' },
+                                            { title: 'Hallucination and Bias: Blank Mind Logical Protocol', asin: 'B0H1D3MRYD' },
+                                            { title: 'Reinterpretation of Hallucination & Bias: Blank Mind Logical Protocol', asin: 'B0H1N6VFTX', isbn: '979-8196216015' },
+                                            { title: 'The Same "To Be or Not To Be": The Logic — A Pen Name', asin: 'B0H4R5W3X5' },
+                                            { title: 'The Matured Philosophy of Psychology: Blank Mind Logical Protocol', asin: 'B0H665L7JM' }
+                                        ].map((book, idx) => (
+                                            <div key={idx} class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex justify-between items-start">
+                                                <div>
+                                                    <h4 class="font-bold text-slate-900 dark:text-slate-100 text-sm mb-1">{book.title}</h4>
+                                                    <div class="flex space-x-3 text-xs text-slate-500">
+                                                        <span>ASIN: <strong class="font-mono text-slate-700 dark:text-slate-300">{book.asin}</strong></span>
+                                                        {book.isbn && <span>ISBN: <strong class="font-mono text-slate-700 dark:text-slate-300">{book.isbn}</strong></span>}
+                                                    </div>
+                                                </div>
+                                                <i data-lucide="bookmark" class="w-5 h-5 text-brand-500 shrink-0"></i>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* RESEARCH PAPERS */}
+                                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm">
+                                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center space-x-2">
+                                        <i data-lucide="file-text" class="w-6 h-6 text-brand-600"></i>
+                                        <span>DOI-Registered Research Papers (Zenodo / OpenAIRE / ORCID)</span>
+                                    </h3>
+                                    <div class="space-y-3">
+                                        {[
+                                            { title: 'BMLP: A Comprehensive Analysis of AI Revolution, Structural Lock, and Digital Governance', doi: '10.5281/zenodo.19414202' },
+                                            { title: 'Brain vs Mind: Understanding the Neuroscience of Consciousness Through BMLP', doi: '10.5281/zenodo.19418396' },
+                                            { title: 'Structural-Chained-Controlled-Governance: How Governance Became a Component of What It Governs', doi: '10.5281/zenodo.19426434' },
+                                            { title: 'The Technology Lock: Jurisdiction of Knowledge, Professional Incentive, Language Architecture and Cognitive Colonisation', doi: '10.5281/zenodo.19436417' }
+                                        ].map((paper, idx) => (
+                                            <div key={idx} class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                                <div>
+                                                    <h4 class="font-bold text-slate-900 dark:text-slate-100 text-sm">{paper.title}</h4>
+                                                    <span class="text-xs text-brand-600 font-mono">DOI: {paper.doi}</span>
+                                                </div>
+                                                <a
+                                                    href={`https://doi.org/${paper.doi}`}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    class="inline-flex items-center space-x-1 text-xs text-slate-600 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400 font-semibold shrink-0"
+                                                >
+                                                    <span>View Paper</span>
+                                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                                </a>
+                                            </div>
+                                        ))}
+                                    </div>
+                                    <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500">
+                                        ORCID iD: <a href="https://orcid.org/0009-0007-0073-5241" target="_blank" rel="noreferrer" class="text-brand-600 font-mono underline">0009-0007-0073-5241</a>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* TAB 5: QUALIFICATIONS & CERTIFICATIONS */}
+                        {activeTab === 'qualifications' && (
+                            <div class="space-y-8">
+                                {/* ACADEMICS */}
+                                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm">
+                                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center space-x-2">
+                                        <i data-lucide="graduation-cap" class="w-6 h-6 text-brand-600"></i>
+                                        <span>Academic Qualifications</span>
+                                    </h3>
+                                    <div class="space-y-4">
+                                        <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <h4 class="font-bold text-slate-900 dark:text-white">Master of Arts — English Literature</h4>
+                                                    <p class="text-xs text-slate-500">Dr. Babasaheb Ambedkar Marathwada University, Aurangabad</p>
+                                                </div>
+                                                <span class="text-xs font-bold bg-slate-200 dark:bg-slate-700 px-2.5 py-1 rounded">2008</span>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <h4 class="font-bold text-slate-900 dark:text-white">Diploma in Office Management</h4>
+                                                    <p class="text-xs text-slate-500">MCED (Govt. of Maharashtra), Aurangabad — Grade O (Outstanding)</p>
+                                                </div>
+                                                <span class="text-xs font-bold bg-slate-200 dark:bg-slate-700 px-2.5 py-1 rounded">2007</span>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <h4 class="font-bold text-slate-900 dark:text-white">Bachelor of Arts — Political Science, History & Marathi</h4>
+                                                    <p class="text-xs text-slate-500">Dr. Babasaheb Ambedkar Marathwada University, Aurangabad</p>
+                                                </div>
+                                                <span class="text-xs font-bold bg-slate-200 dark:bg-slate-700 px-2.5 py-1 rounded">2006</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* CERTIFICATIONS */}
+                                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm">
+                                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center space-x-2">
+                                        <i data-lucide="award" class="w-6 h-6 text-brand-600"></i>
+                                        <span>Key Professional Certifications (27 Total)</span>
+                                    </h3>
+                                    <p class="text-xs text-slate-500 mb-4">Selected credentials from leading global and national institutions:</p>
+
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                                        {[
+                                            { title: 'AI and Digital Transformation in Government (CPD Certified)', inst: 'Saïd Business School, University of Oxford & UNESCO', year: '2026' },
+                                            { title: 'Artificial Intelligence and the Rule of Law', inst: 'UNESCO & The Future Society', year: '2026' },
+                                            { title: 'Ethics of AI — 2 ECTS Online Course', inst: 'University of Helsinki, Finland', year: '2026' },
+                                            { title: 'Masterclass on Artificial Intelligence', inst: 'ITC-ILO International Training Centre', year: '2026' },
+                                            { title: 'Information Security and Privacy', inst: 'UN ESCAP / APCICT', year: '2026' },
+                                            { title: 'Realizing Data-Driven Governance', inst: 'UN ESCAP / APCICT', year: '2026' },
+                                            { title: 'BOS 2.0 Practitioner — UN System', inst: 'UN System Staff College / UNSDG', year: '2026' },
+                                            { title: 'Addressing Sexual Exploitation, Abuse and Harassment', inst: 'Asian Development Bank (ADB)', year: '2026' },
+                                            { title: 'Introduction to Large Language Models', inst: 'IBM SkillsBuild', year: '2026' },
+                                            { title: 'Cybersecurity Awareness', inst: 'Tech Mahindra Foundation / Skill India Digital Hub', year: '2026' }
+                                        ].map((cert, idx) => (
+                                            <div key={idx} class="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-lg border border-slate-200 dark:border-slate-800">
+                                                <div class="flex justify-between items-start">
+                                                    <h4 class="font-bold text-slate-900 dark:text-slate-100 text-xs">{cert.title}</h4>
+                                                    <span class="text-[10px] font-mono text-brand-600 bg-brand-50 dark:bg-brand-950 px-1.5 py-0.5 rounded">{cert.year}</span>
+                                                </div>
+                                                <p class="text-[11px] text-slate-500 mt-1">{cert.inst}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                    </main>
+
+                    {/* FOOTER */}
+                    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-6 text-center text-xs text-slate-500">
+                        <div class="max-w-7xl mx-auto px-4">
+                            <p>© 2026 Sagar Multiservices — Registered Sole Proprietorship (Micro Enterprise).</p>
+                            <p class="mt-1">Proprietor: Kakasaheb Dnyandeo Gawali | Contact: contact@sagarmultiservices.co.in</p>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>
